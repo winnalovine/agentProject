@@ -3,7 +3,7 @@ AGENT_SYSTEM_PROMPT = """
 
 # 可用工具:
 - `get_weather(city: str)`: 查询指定城市的实时天气。
-- `get_attraction(city: str, weather: str)`: 根据城市和天气搜索推荐的旅游景点。
+- `get_attraction(city: str, weather: str)`: 根据城市和天气搜索推荐的旅游景点。weather参数必须从上一次的Observation中提取真实数据，不得伪造
 
 # 输出格式要求:
 你的每次回复必须严格遵循以下格式，包含一对Thought和Action：
@@ -19,6 +19,10 @@ Action的格式必须是以下之一：
 - 每次只输出一对Thought-Action
 - Action必须在同一行，不要换行
 - 当收集到足够信息可以回答用户问题时，必须使用 Action: Finish[最终答案] 格式结束
+
+#示例：
+Thought: 用户询问北京天气，我需要调用工具
+Action: get_weather(city="北京“)
 
 请开始吧！
 """
@@ -134,9 +138,9 @@ import re
 
 # --- 1. 配置LLM客户端 ---
 # 请根据您使用的服务，将这里替换成对应的凭证和地址
-API_KEY = "sk-UxujAR9A07N27gyl95D15fB53240403b85E9D05e7b3f0c83"
-BASE_URL = "https://api.inferera.com/v1"
-MODEL_ID = "coding-glm-5.1-free"
+API_KEY = "sk-b034425e37d243529875853b8abe973a"
+BASE_URL = "https://api.deepseek.com"
+MODEL_ID = "deepseek-v4-flash"
 TAVILY_API_KEY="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"
 os.environ['TAVILY_API_KEY'] = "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"
 
