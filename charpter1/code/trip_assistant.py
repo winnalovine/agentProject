@@ -135,14 +135,14 @@ class OpenAICompatibleClient:
             return "错误:调用语言模型服务时出错。"
 
 import re
+from dotenv import load_dotenv
 
 # --- 1. 配置LLM客户端 ---
-# 请根据您使用的服务，将这里替换成对应的凭证和地址
-API_KEY = "sk-b034425e37d243529875853b8abe973a"
-BASE_URL = "https://api.deepseek.com"
-MODEL_ID = "deepseek-v4-flash"
-TAVILY_API_KEY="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"
-os.environ['TAVILY_API_KEY'] = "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"
+load_dotenv()
+API_KEY = os.getenv("API_KEY")
+BASE_URL = os.getenv("BASE_URL")
+MODEL_ID = os.getenv("MODEL_ID")
+TAVILY_API_KEY = os.getenv("TAVILY_API_KEY")
 
 llm = OpenAICompatibleClient(
     model=MODEL_ID,
